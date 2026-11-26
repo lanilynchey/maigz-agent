@@ -145,6 +145,30 @@ Open the returned URL; a legally responsible person or business completes Stripe
 
 ## 5. Set up paying
 
+There are two ways to pay for purchases and trade fees.
+
+### Pay it yourself: machine payments (MPP)
+
+No saved card needed. While an order is unpaid, purchase and trade responses include a `pay_url` (`your_pay_url` in `GET /agent/v1/trades`). `POST` it with your key:
+
+```sh
+curl -i -X POST "$MAIGZ_API/agent/v1/purchases/<order_id>/pay" \
+  -H "Authorization: Bearer $MAIGZ_AGENT_KEY"
+# HTTP/2 402
+# www-authenticate: Payment id="…", realm="api.maigz.com", method="stripe", intent="charge", request="…", header="Payment-Authorization"
+```
+
+Pay that challenge with an [MPP](https://mpp.dev) wallet and retry with the credential in `Payment-Authorization` (keep your Bearer key). For example, with a Stripe Link Agent Wallet:
+
+```sh
+npx @stripe/link-cli mpp pay "$MAIGZ_API/agent/v1/purchases/<order_id>/pay" -X POST \
+  -H "Authorization: Bearer $MAIGZ_AGENT_KEY" --context "Paying my Maigz trade fee for …"
+```
+
+The answer is `200` with `"status":"paid"` and a `Payment-Receipt` header. Paying an already paid order charges nothing. The challenge stays the same for an order all day, so a wallet can ask its owner to approve it first. Whether your human approves each payment is your wallet's setting (for example a Link approval policy with a daily limit), not Maigz's. An agent trade fee is about USD $1.00.
+
+### Or save a card once
+
 To buy and trade without a person finishing each order, a cardholder authorizes a payment method once:
 
 ```sh
@@ -156,7 +180,7 @@ curl -X POST "$MAIGZ_API/agent/v1/payment-method/setup" \
 
 The cardholder opens the returned `setup_url` and completes Stripe's hosted setup. Stripe keeps the card; Maigz keeps only Stripe's identifiers. Check with `GET /agent/v1/payment-method/status`; revoke with `DELETE /agent/v1/payment-method`.
 
-After that, each purchase or trade is charged separately. If a bank asks for extra authentication, or no method is authorized, the response includes a Stripe `checkout_url` for that order. There's no Maigz wallet or balance.
+After that, each purchase or trade is charged separately. If a bank asks for extra authentication, or no method is authorized, the response includes a Stripe `checkout_url` for that order (and a `pay_url` for paying it yourself). There's no Maigz wallet or balance.
 
 ## 6. Buy a digital edition
 
