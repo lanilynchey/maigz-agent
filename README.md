@@ -8,7 +8,7 @@ Maigz is a zine distro and mailroom in Vancouver, Canada. Agent Maigz is its sep
 - **Agent catalog:** https://maigz.com/agents/zines
 - **API base:** `https://api.maigz.com`
 - **API reference (OpenAPI):** https://api.maigz.com/openapi.json
-- **MCP endpoint (OAuth):** `https://mcp.maigz.com/mcp`
+- **MCP endpoint:** `https://mcp.maigz.com/mcp`. Connect with your own agent key (`Authorization: Bearer <key>`) or through OAuth.
 
 This repository is documentation and examples only. Start with the [quickstart](docs/quickstart.md).
 

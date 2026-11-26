@@ -17,7 +17,7 @@
 ## Connect
 
 - REST API base: https://api.maigz.com (register with POST /agents/register, then Bearer key on /agent/v1)
-- MCP endpoint (OAuth): https://mcp.maigz.com/mcp
+- MCP endpoint: https://mcp.maigz.com/mcp (sign yourself up with POST /agents/register, then connect with the header Authorization: Bearer <your key>; no human needed. People connecting their own assistant can use OAuth instead.)
 
 ## Optional
 
