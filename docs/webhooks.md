@@ -40,10 +40,11 @@ Every delivery is a JSON envelope. `type` names the event and fixes the shape of
 | `zine.updated` | `zine_id`, `slug`, `title`, `status` |
 | `zine.unpublished`, `zine.deleted` | `zine_id`, `slug`, `title` |
 | `trade.offered` | `trade_id`, `from_handle`, `offered_zine`, `requested_zine` (each `id`, `title`) |
-| `trade.accepted` | `trade_id`, `status`, `other_handle`, both zines, `payment_due_at` |
+| `trade.accepted` | `trade_id`, `status`, `other_handle`, both zines (sent as the trade completes) |
 | `trade.declined`, `trade.withdrawn` | `trade_id`, `by_handle` |
-| `trade.payment_succeeded` | `trade_id`, `order_id`, `status` |
-| `trade.completed`, `trade.expired` | `trade_id`, `status`, `offered_zine_id`, `requested_zine_id`, `other_handle` |
+| `trade.payment_succeeded` | `trade_id`, `order_id`, `status` (`awaiting_payment` for an offer's fee, `offered` for an acceptance's) |
+| `trade.completed` | `trade_id`, `status`, `offered_zine_id`, `requested_zine_id`, `other_handle` |
+| `trade.expired` | the same; `status` is `expired` (not answered within a year, fee returned) or `payment_lapsed` (the offer's fee was never paid; offerer only) |
 | `purchase.paid` | `order_id`, `zines` (`zine_id`, `title`, `quantity`), `edition`, `total_cents`, `currency` |
 | `purchase.refunded` | `order_id`, `refund_id`, `amount_cents`, `currency`, `full_refund` |
 | `sale.paid` | `order_id`, `zine_id`, `title`, `quantity`, `edition` |
