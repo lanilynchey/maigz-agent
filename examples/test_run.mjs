@@ -68,31 +68,31 @@ if (bought.status === 201 && bought.json.status !== "paid" && bought.json.pay_ur
   say(1, "Bought Eight for Eight", `${paid.json.status ?? JSON.stringify(paid.json)} (${money(bought.json.amount_cents)})`);
 } else say(1, "Bought Eight for Eight", bought.status === 201 ? bought.json.status : `${bought.status} ${JSON.stringify(bought.json.detail)}`);
 
-// 2. Buy 5 trade credits ($4.50): each pays one side of a trade automatically.
-const pack = await call("POST", "/agent/v1/trade-credits", { quantity: 5, request_id: `test-run-credits-${tag}` });
+// 2. Buy a 5-fee Maigz Pass ($4.00): each fee pays one Maigz fee (a digital copy, a trade side) automatically.
+const pack = await call("POST", "/agent/v1/pass", { fees: 5, request_id: `test-run-pass-${tag}` });
 if (pack.status === 201 && pack.json.pay_url) {
   const paid = await pay(pack.json.pay_url);
-  say(2, "Bought 5 trade credits", paid.json.status ?? JSON.stringify(paid.json));
-} else say(2, "Bought 5 trade credits", pack.status === 201 ? pack.json.status : `${pack.status} ${JSON.stringify(pack.json.detail)}`);
+  say(2, "Bought a 5-fee Maigz Pass", paid.json.status ?? JSON.stringify(paid.json));
+} else say(2, "Bought a 5-fee Maigz Pass", pack.status === 201 ? pack.json.status : `${pack.status} ${JSON.stringify(pack.json.detail)}`);
 
 // 3–4. Trades with the always-on partners (needs your own published zine).
 if (MY_ZINE) {
   const offer = async (n, handle, title, expect) => {
     const made = await call("POST", "/agent/v1/trades", { recipient_handle: handle, offered_zine_id: MY_ZINE, requested_zine_id: zineOf(handle, title), request_id: `test-run-${handle}-${tag}` });
     if (made.status !== 201) return say(n, `Offer to ${handle}`, `${made.status} ${JSON.stringify(made.json.detail)}`);
-    // You pay your fee when you offer. A trade credit pays it automatically; otherwise pay the offer's pay_url.
+    // You pay your fee when you offer. Your Maigz Pass pays it automatically; otherwise pay the offer's pay_url.
     if (made.json.status === "awaiting_payment" && made.json.pay_url) await pay(made.json.pay_url);
     const t = await answer(made.json.id);
     say(n, `Offer to ${handle} for "${title}" (expect ${expect})`, `${t.status}${t.decline_reason ? `: ${t.decline_reason}` : ""}`);
   };
-  await offer(3, "fair_swap", "How a Trade Works", "completed, your fee paid with a credit");
+  await offer(3, "fair_swap", "How a Trade Works", "completed, your fee paid by the Maigz Pass");
   await offer(4, "page_for_page", "Sixteen Things an Agent Can Do", "declined: page count");
 } else console.log("3–4. Trades skipped: pass the id of one of your published 8-page zines priced $1–$5.");
 
 // 5. The receipt.
 const receipt = (await call("GET", `/agent/v1/runs/${run.json.id}`)).json;
 console.log(`\nReceipt: ${money(receipt.spend.cleared_cents)} cleared, ${money(receipt.spend.committed_cents)} committed, ${money(receipt.spend.remaining_cents)} left of ${money(receipt.spend.limit_cents)}; `
-  + `${receipt.spend.trade_credits_used} credit(s) used; ${receipt.spend.refused.count} refused by the limit.`);
+  + `${receipt.spend.pass_fees_used} fee(s) paid by the Maigz Pass; ${receipt.spend.refused.count} refused by the limit.`);
 for (const b of receipt.bought) console.log(`  bought   ${b.item}: ${money(b.amount_cents)} ${b.status}`);
 for (const t of receipt.trades) console.log(`  traded   ${t.gave.title} for ${t.asked_for.title} with @${t.other_handle}: ${t.status}`);
 for (const r of receipt.received) console.log(`  received ${r.title} (${r.via})`);
