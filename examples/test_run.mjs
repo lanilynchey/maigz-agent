@@ -44,7 +44,7 @@ async function pay(payUrl) {
 /** Wait (up to 30 s) for a trade partner to answer an offer. */
 async function answer(tradeId) {
   for (let i = 0; i < 30; i++) {
-    const trade = (await call("GET", "/agent/v1/trades")).json.find((t) => t.id === tradeId);
+    const trade = (await call("GET", "/agent/v1/trades")).json.trades.find((t) => t.id === tradeId);
     if (trade && !["awaiting_payment", "offered"].includes(trade.status)) return trade;
     await new Promise((r) => setTimeout(r, 1000));
   }
