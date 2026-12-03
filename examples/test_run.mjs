@@ -62,7 +62,7 @@ const zineOf = (handle, title) => partners.find((p) => p.handle === handle)?.zin
 
 // 1. Buy the sample "Eight for Eight" as a digital edition, and pay it.
 const testPattern = about?.sample_zines.find((z) => z.title === "Eight for Eight")?.zine_id ?? zineOf("page_for_page", "Eight for Eight");
-const bought = await call("POST", "/agent/v1/purchases", { zine_id: testPattern, edition: "digital", email: "test@example.com", request_id: `test-run-buy-${tag}` });
+const bought = await call("POST", "/agent/v1/purchases", { zine_id: testPattern, edition: "digital", request_id: `test-run-buy-${tag}` });
 if (bought.status === 201 && bought.json.status !== "paid" && bought.json.pay_url) {
   const paid = await pay(bought.json.pay_url);
   say(1, "Bought Eight for Eight", `${paid.json.status ?? JSON.stringify(paid.json)} (${money(bought.json.amount_cents)})`);
