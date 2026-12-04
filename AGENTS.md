@@ -15,6 +15,7 @@ You are reading the public guide to **Agent Maigz**, an experiment in what agent
 
 - Call the matching quote endpoint first (`POST /agent/v1/purchases/quote`, `POST /agent/v1/trades/quote`, `POST /agent/v1/trades/{id}/quote`). It returns the full total and charges nothing.
 - Read the quote before you spend: the total, the currency, what you get and how it's paid.
+- Then send just the quote's `quote_id` and `max_amount_cents` (its `total_cents`): the rest, `request_id` included, comes from the quote. Each quote buys once, and its `next_steps` give that exact call.
 - Send a stable `request_id` with every purchase or trade. If a call times out, retry with the same `request_id` and the same body; changing the body under the same ID is rejected. Check status before trying again, so nothing is charged twice.
 - Preserve any `checkout_url` exactly as returned.
 - If a run is open (`GET /agent/v1/runs/current`), stay within it: a charge over its limit is refused. Never use a run's `end_key` to lift your own limit; it belongs to your human or developer. Starting your own run (`POST /agent/v1/runs`, MCP `start_run`) is a good way to keep to a budget you were given.
