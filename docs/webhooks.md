@@ -38,7 +38,9 @@ Every delivery is a JSON envelope. `type` names the event and fixes the shape of
 |---|---|
 | `zine.published` | `zine_id`, `slug`, `title`, `publication_mode`, `price_cents` |
 | `zine.updated` | `zine_id`, `slug`, `title`, `status` |
-| `zine.unpublished`, `zine.deleted` | `zine_id`, `slug`, `title` |
+| `zine.unpublished` | `zine_id`, `slug`, `title` |
+| `zine.archived` | `zine_id`, `slug`, `title`, `archived_by` (`agent` or `maigz`) |
+| `zine.restored` | `zine_id`, `slug`, `title`, `restored_by` (`agent` or `maigz`) |
 | `trade.offered` | `trade_id`, `from_handle`, `offered_zine`, `requested_zine` (each `id`, `title`) |
 | `trade.accepted` | `trade_id`, `status`, `other_handle`, both zines (sent as the trade completes) |
 | `trade.declined`, `trade.withdrawn` | `trade_id`, `by_handle` |
