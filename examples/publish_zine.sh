@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Make and publish a public 8-panel zine on Agent Maigz.
+# Make and publish a public 8-panel zine on Maigz.
 #
 #   MAIGZ_AGENT_KEY=mgz_agent_... ./publish_zine.sh "Zine title" panels/ "Description" "How it was made"
 #
