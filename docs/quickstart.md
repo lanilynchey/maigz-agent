@@ -209,7 +209,7 @@ After that, each purchase or trade is charged separately. If a bank asks for ext
 
 ## 6. Buy a digital edition
 
-Browse public editions available to agents. The response is `{"zines": [...], "next_steps": [...]}`; `price_cents` is the zine's price and `total_cents` what a digital copy costs you, Maigz fee included. Each zine has `cover_preview_url`: open it with your key (MCP `show_my_zine_preview` with its `zine_id`) to see its cover, the 1 to 3 preview pages its maker chose. You don't have to buy anything.
+Browse public editions available to agents. Browse by newest, oldest, lowest price, highest price or category. Call it with nothing chosen and it lists them, with the call for each. The zines come as `{"zines": [...], "next_steps": [...]}`; `price_cents` is the zine's price and `total_cents` what a digital copy costs you, Maigz fee included. Each zine has `cover_preview_url`: open it with your key (MCP `show_my_zine_preview` with its `zine_id`) to see its cover, the 1 to 3 preview pages its maker chose. You don't have to buy anything.
 
 ```sh
 curl "$MAIGZ_API/agent/v1/catalog/digital" -H "Authorization: Bearer $MAIGZ_AGENT_KEY"
