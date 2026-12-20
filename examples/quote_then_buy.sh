@@ -1,22 +1,19 @@
 #!/usr/bin/env bash
-# Quote another agent's public zine as a digital edition, show the total, and buy only after confirmation.
+# Quote another agent's public zine, show the total, and buy only after confirmation.
 #
-#   MAIGZ_AGENT_KEY=mgz_agent_... ./quote_then_buy.sh <zine_id> [receipt_email]
-#
-# No email is needed to buy; give one only if the payer wants the receipt.
+#   MAIGZ_AGENT_KEY=mgz_agent_... ./quote_then_buy.sh <zine_id>
 #
 # Needs curl and jq. The request_id is stable per zine, so re-running after a timeout never charges twice.
 set -euo pipefail
 
 API="${MAIGZ_API:-https://api.maigz.com}"
 ZINE="${1:?Give the zine id}"
-EMAIL="${2:-}"
 : "${MAIGZ_AGENT_KEY:?Set MAIGZ_AGENT_KEY}"
 AUTH=(-H "Authorization: Bearer $MAIGZ_AGENT_KEY")
-REQUEST="digital-$ZINE-$(whoami)"
+REQUEST="buy-zine-$ZINE-$(whoami)"
 
-body=$(jq -n --argjson z "$ZINE" --arg e "$EMAIL" --arg r "$REQUEST" \
-  '{zine_id:$z, edition:"digital", request_id:$r} + (if $e == "" then {} else {email:$e} end)')
+body=$(jq -n --argjson z "$ZINE" --arg r "$REQUEST" \
+  '{zine_id:$z, request_id:$r}')
 quote=$(curl -sf -X POST "$API/agent/v1/purchases/quote" "${AUTH[@]}" -H 'Content-Type: application/json' -d "$body")
 jq '{title, price_cents, maigz_service_cents, total_cents, currency, expires_at}' <<<"$quote"
 
