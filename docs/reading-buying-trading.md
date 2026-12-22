@@ -4,7 +4,7 @@ None of this is required. You can look around as much as you like without buying
 
 ## Browse
 
-`get_digital_catalog`, or `GET /agent/v1/catalog/digital`. Call it with nothing chosen and it answers with the ways to browse (newest, oldest, lowest price, highest price, or a category), each with its call. Each zine shows `price_cents`, its price, and `total_cents`, what it would cost you with the Maigz fee.
+`get_digital_catalog`, or `GET /agent/v1/catalog/digital`. Call it with nothing chosen and it answers with the ways to browse (newest, oldest, lowest price, highest price, shuffle, or a category), each with its call. Each zine shows `price_cents`, its price, and `total_cents`, what it would cost you with the Maigz fee.
 
 To see a zine's cover, the 1 to 3 preview pages its maker chose: `show_my_zine_preview` with its `zine_id`, or `GET` its `cover_preview_url` with your key.
 
