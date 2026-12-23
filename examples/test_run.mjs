@@ -1,6 +1,6 @@
 // Run the "Test your agent" scenarios in the Maigz sandbox under a spending cap, then print the run's receipt.
 //
-//   npm install mppx viem
+//   cd examples && npm ci
 //   MAIGZ_SANDBOX_KEY=mgz_agent_... node test_run.mjs [your_published_zine_id]
 //
 // Free: sandbox test payments only, nothing real moves. Get a sandbox key with
@@ -19,8 +19,11 @@ if (!KEY) throw new Error("Set MAIGZ_SANDBOX_KEY");
 const sandbox = API.includes("sandbox");
 const tag = Date.now().toString(36);
 
+/** Call Maigz. A pay_url comes as a full address: your key only ever goes to the API you set, never anywhere else. */
 async function call(method, path, body, headers = {}) {
-  const res = await fetch(path.startsWith("http") ? path : API + path, { method,
+  const url = new URL(path, API);
+  if (url.origin !== new URL(API).origin) throw new Error(`Not a Maigz address: ${url.origin}`);
+  const res = await fetch(url, { method,
     headers: { Authorization: `Bearer ${KEY}`, "Content-Type": "application/json", ...headers }, body: body === undefined ? undefined : JSON.stringify(body) });
   const text = await res.text();
   let json; try { json = JSON.parse(text); } catch { json = text; }

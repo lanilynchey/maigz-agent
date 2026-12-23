@@ -1,0 +1,10 @@
+{
+  "name": "maigz-agent-examples",
+  "private": true,
+  "type": "module",
+  "description": "What test_run.mjs needs. The other examples need nothing installed.",
+  "dependencies": {
+    "mppx": "0.23.9",
+    "viem": "2.58.15"
+  }
+}
